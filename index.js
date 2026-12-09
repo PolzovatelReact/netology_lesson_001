@@ -18,4 +18,24 @@ if (command === "current") {
   } else {
     console.log(date.toISOString());
   }
+} else if (command === "add") {
+  if (argv.year) {
+    date.setFullYear(date.getFullYear() + argv.year);
+  } else if (argv.month) {
+    date.setMonth(date.getMonth() + argv.month);
+  } else if (argv.date) {
+    date.setDate(date.getDate() + argv.date);
+  }
+  console.log(date.toISOString());
+} else if (command === "sub") {
+  if (argv.year) {
+    date.setFullYear(date.getFullYear() - argv.year);
+  } else if (argv.month) {
+    date.setMonth(date.getMonth() - argv.month);
+  } else if (argv.date) {
+    date.setDate(date.getDate() - argv.date);
+  }
+  console.log(date.toISOString());
+} else {
+  console.log("Неизвестная команда");
 }
