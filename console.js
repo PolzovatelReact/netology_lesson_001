@@ -5,12 +5,21 @@ const rl = readline.createInterface({
   output: process.stdout,
 });
 
-const secretNumber = Math.floor(Math.random() * 100) + 1;
+const secretNumber = Math.floor(Math.random() * 101);
 
 function guessNumber() {
-  rl.question("Введите число от 1 до 100:", (answer) => {
+  rl.question("Введите число от 0 до 100:", (answer) => {
     const number = Number(answer);
-    if (number === secretNumber) {
+
+    if (
+      answer.trim() === "" ||
+      !Number.isInteger(number) ||
+      number < 0 ||
+      number > 100
+    ) {
+      console.log("Пожалуйста, введите корректное число от 0 до 100.");
+      guessNumber();
+    } else if (number === secretNumber) {
       console.log("Вы угадали число!");
       rl.close();
     } else if (number > secretNumber) {
