@@ -6,7 +6,7 @@ const rl = readline.createInterface({
 });
 
 const secretNumber = Math.floor(Math.random() * 101);
-
+console.log("Загадано число в диапазоне от 0 до 100");
 function guessNumber() {
   rl.question("Введите число от 0 до 100:", (answer) => {
     const number = Number(answer);
