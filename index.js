@@ -5,11 +5,11 @@ yargs(hideBin(process.argv))
     "current",
     "Получить текущую дату",
     (yargs) => {
-      return yargs;
-      option("year", {
-        alias: "y",
-        type: "number",
-      })
+      yargs
+        .option("year", {
+          alias: "y",
+          type: "number",
+        })
         .option("month", {
           alias: "m",
           type: "number",
